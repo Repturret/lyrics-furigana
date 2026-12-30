@@ -5,7 +5,7 @@
     "main": "lyrics-furigana-loader.js",
     "preview": "preview.png",
     "readme": "README.md",
-    "branch": "main",
+    "branch": "release",
     "authors": [{ "name": "Repturret", "url": "https://github.com/Repturret" }],
     "tags": ["lyrics", "furigana", "translation", "japanese", "korean"]
   }

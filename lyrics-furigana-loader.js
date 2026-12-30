@@ -2,7 +2,7 @@
 // starts, and the last one that ran when it cannot be downloaded or does not start.
 (async () => {
   const SOURCE =
-    "https://raw.githubusercontent.com/Repturret/lyrics-furigana/main/lyrics-furigana.js";
+    "https://raw.githubusercontent.com/Repturret/lyrics-furigana/release/lyrics-furigana.js";
   const STORE = "SpicyFurigana_Code";
   const TIMEOUT_MS = 8000;
 

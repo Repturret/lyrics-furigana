@@ -9,4 +9,4 @@ Problems in Spicy Lyrics itself or its services go to [Spicy Lyrics](https://git
 ## Known limits of the design
 
 - API keys are stored unencrypted in Spotify's storage. Other extensions running in the same Spotify can read them.
-- The automatic update loader runs the code on the `main` branch without checking a signature.
+- The automatic update loader runs the code on the `release` branch without checking a signature.

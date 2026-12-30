@@ -33,7 +33,7 @@ Spotify **데스크톱** 앱, [Spicetify](https://spicetify.app), 그리고 Spic
 ### Windows (PowerShell)
 
 ```powershell
-Invoke-WebRequest "https://raw.githubusercontent.com/Repturret/lyrics-furigana/main/lyrics-furigana-loader.js" -OutFile "$env:APPDATA\spicetify\Extensions\lyrics-furigana-loader.js"
+Invoke-WebRequest "https://raw.githubusercontent.com/Repturret/lyrics-furigana/release/lyrics-furigana-loader.js" -OutFile "$env:APPDATA\spicetify\Extensions\lyrics-furigana-loader.js"
 spicetify config extensions lyrics-furigana-loader.js
 spicetify apply
 ```
@@ -51,7 +51,7 @@ spicetify apply
 
 - **가사가 외부로 전송됩니다.** 후리가나를 켜면 일본어 가사를 로마자 대조를 위해 Google에 보냅니다. 번역을 켜면 가사를 Google에, LLM을 골랐다면 해당 서비스에도 보냅니다. 사전 파일(약 18MB)은 jsDelivr에서 받습니다.
 - **API 키는 이 PC의 Spotify 저장소에 암호화 없이 저장됩니다.** LLM 사용 요금은 키를 만든 계정에 청구됩니다.
-- **자동 업데이트는 이 저장소 `main`의 코드를 확인 없이 실행합니다.**
+- **자동 업데이트는 이 저장소 `release` 브랜치의 코드를 확인 없이 실행합니다.**
 
 ## 문제 해결
 

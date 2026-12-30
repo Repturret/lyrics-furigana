@@ -12,7 +12,15 @@ bun run typecheck
 
 ## Releasing
 
-A push to `main` reaches users the next time they start Spotify: the loader downloads `lyrics-furigana.js` from it. Build and test before pushing.
+Work goes to `main`. Users get the `release` branch: the loader downloads `lyrics-furigana.js` from it, and `manifest.json` sends the listing there for the loader, the readme and the preview. Build and test before pushing either.
+
+To release, once `main` has been tried in Spotify:
+
+```bash
+git push origin main:release
+```
+
+`release` only moves forward; never commit to it directly. The listing reads `manifest.json` itself from `main`, so a change to it shows as soon as it is pushed there.
 
 `src/engine/`, `src/translate/`, `src/settings.ts` and `src/exceptions.ts` are also used by the Android app, so they must not depend on Spicetify beyond `Spicetify.LocalStorage`.
 

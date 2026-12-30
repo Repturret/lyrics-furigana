@@ -32,7 +32,7 @@ Search for **Lyrics Furigana** and install it.
 ### Windows (PowerShell)
 
 ```powershell
-Invoke-WebRequest "https://raw.githubusercontent.com/Repturret/lyrics-furigana/main/lyrics-furigana-loader.js" -OutFile "$env:APPDATA\spicetify\Extensions\lyrics-furigana-loader.js"
+Invoke-WebRequest "https://raw.githubusercontent.com/Repturret/lyrics-furigana/release/lyrics-furigana-loader.js" -OutFile "$env:APPDATA\spicetify\Extensions\lyrics-furigana-loader.js"
 spicetify config extensions lyrics-furigana-loader.js
 spicetify apply
 ```
@@ -62,7 +62,7 @@ For an LLM, pick the engine in the Translation tab, enter your API key and save.
 
 - **Lyrics are sent to other services.** With furigana on, Japanese lines go to Google for romanization. With translation on, lyrics go to Google and, if you chose an LLM, to that service too. The dictionary (about 18 MB) is downloaded from jsDelivr.
 - **API keys are stored unencrypted** in Spotify's storage on your computer. LLM usage is billed to the account that made the key.
-- **Automatic updates run the code on this repository's `main` branch.** Install by hand if you do not want that.
+- **Automatic updates run the code on this repository's `release` branch.** Install by hand if you do not want that.
 
 ## Development
 
@@ -82,6 +82,8 @@ bun run typecheck
 | `src/translate/` | Translation and AI readings |
 | `lyrics-furigana.js` | Build output |
 | `lyrics-furigana-loader.js` | Loader that fetches the latest build |
+
+Work goes to `main`. Users get the `release` branch: `git push origin main:release`.
 
 ## License
 
