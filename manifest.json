@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Lyrics Furigana for Spicy Lyrics",
+    "description": "Japanese furigana and lyrics translation for Spicy Lyrics (install Spicy Lyrics first). Spicy Lyrics 가사에 일본어 후리가나와 번역을 더합니다.",
+    "main": "lyrics-furigana-loader.js",
+    "readme": "README.md",
+    "branch": "main",
+    "authors": [{ "name": "Repturret", "url": "https://github.com/Repturret" }],
+    "tags": ["lyrics", "furigana", "translation", "japanese", "korean"]
+  }
+]

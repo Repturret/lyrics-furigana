@@ -1,0 +1,41 @@
+/* Kana readings over kanji. The reading takes its fill from the word or line it is set in. */
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line ruby {
+  ruby-align: center;
+}
+
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line rt {
+  font-size: 0.42em;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* The lyrics force their heaviest weight on every element inside them. What is added for readings
+   must keep its line's weight instead: untimed lines and background vocals are lighter. The class
+   names are repeated to outrank that rule, whose :not() list counts twice once built. */
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line .SL_LineText.SL_LineText,
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line ruby.SL_Furigana,
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line ruby.SL_Furigana rt {
+  font-weight: inherit !important;
+}
+
+/* Clicking a line or word seeks to it, and only when the click lands on that element itself: the
+   wrappers added inside them must let it through. The reading takes clicks, to be edited. */
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line ruby,
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line .SL_LineText {
+  pointer-events: none;
+}
+
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line rt {
+  pointer-events: auto;
+  cursor: text;
+}
+
+/* A word carrying a reading is taller than its neighbours. The line and the flex groups inside it
+   have to line them up on their text rather than their tops. */
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line.SL_HasFurigana,
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line.SL_HasFurigana .word-group,
+#SpicyLyricsPage .LyricsContainer .LyricsContent .line.SL_HasFurigana .letterGroup {
+  align-items: baseline;
+}
