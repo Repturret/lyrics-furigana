@@ -1,14 +1,17 @@
 import { alignKanjiRuns, romajiToHiragana } from "./align.ts";
-import { isKanjiish, katakanaToHiragana, KANA_RE, KANJI_RE } from "./kana.ts";
+import { isKanjiish, katakanaToHiragana, KANA_RE, KANJI_RE, spellAsMeant } from "./kana.ts";
 import { mergeRuns } from "./merge.ts";
 import { applyOverrides } from "./overrides.ts";
 import type { KanjiRun, Token } from "./types.ts";
 
 const DIGIT_KANJI = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
-/** A lone digit reads as a counter only when the tokenizer sees it as a kanji numeral. */
-export function normalizeDigitsForTokenizer(text: string): string {
-  return text.replace(/(?<![0-9０-９])[0-9０-９](?![0-9０-９])/g, (d) => {
+/**
+ * The line as the tokenizer should see it: miswritten kanji put right, and a lone digit as a kanji
+ * numeral, which is the only way it is read as a counter.
+ */
+export function normalizeForTokenizer(text: string): string {
+  return spellAsMeant(text).replace(/(?<![0-9０-９])[0-9０-９](?![0-9０-９])/g, (d) => {
     const code = d.charCodeAt(0);
     return DIGIT_KANJI[code >= 0xff10 ? code - 0xff10 : code - 0x30];
   });

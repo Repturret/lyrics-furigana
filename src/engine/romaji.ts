@@ -1,3 +1,4 @@
+import { spellAsMeant } from "./kana.ts";
 /**
  * A romanization of whole lines from Google Translate. It reads a line in context, which the
  * dictionary does not: it is only ever used to cross-check the dictionary's readings, so every
@@ -49,7 +50,7 @@ export async function romanizeLines(lines: string[]): Promise<Map<string, string
   const missing = [...new Set(lines)].filter((line) => !cache.has(line));
   for (const part of chunk(missing)) {
     try {
-      const response = await fetch(url(part.join(SEPARATOR)), {
+      const response = await fetch(url(part.map(spellAsMeant).join(SEPARATOR)), {
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (!response.ok) break;

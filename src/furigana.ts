@@ -3,7 +3,7 @@ import { applyExceptions, type Song } from "./engine/exceptions.ts";
 import { withPairs } from "./engine/pairs.ts";
 import {
   lineReadings,
-  normalizeDigitsForTokenizer,
+  normalizeForTokenizer,
 } from "./engine/readings.ts";
 import { romanizeLines } from "./engine/romaji.ts";
 import { readLine, renderReadings } from "./engine/ruby.ts";
@@ -57,7 +57,7 @@ export function positionOfLine(line: HTMLElement): number | undefined {
   return row ? Number(row.getAttribute("data-index")) : undefined;
 }
 
-const tokensFor = (text: string) => tokenizer.tokenize(normalizeDigitsForTokenizer(text));
+const tokensFor = (text: string) => tokenizer.tokenize(normalizeForTokenizer(text));
 
 function load(): void {
   loadTokenizer().then(

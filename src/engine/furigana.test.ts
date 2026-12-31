@@ -12,8 +12,8 @@ import {
 import { mergeRuns } from "./merge.ts";
 import { applyOverrides } from "./overrides.ts";
 import { runsFromPairs, withPairs } from "./pairs.ts";
-import { lineReadings } from "./readings.ts";
-import { splitRomanized } from "./romaji.ts";
+import { lineReadings, normalizeForTokenizer } from "./readings.ts";
+import { romanizeLines, splitRomanized } from "./romaji.ts";
 import { joinPieces, splitReading } from "./ruby.ts";
 import type { KanjiRun } from "./types.ts";
 
@@ -41,6 +41,39 @@ describe("fixed corrections", () => {
   test("leaves a kanji inside a longer word alone", () => {
     expect(read("景色")).toEqual([]);
     expect(read("昼間に")).toEqual([]);
+  });
+});
+
+describe("what the analyzer is given", () => {
+  test("has 鳴 where 嗚 was written for it", () => {
+    for (const [written, meant] of [
+      ["高嗚る", "高鳴る"],
+      ["嗚いて", "鳴いて"],
+      ["嗚らない", "鳴らない"],
+      ["悲嗚", "悲鳴"],
+      ["耳嗚り", "耳鳴り"],
+    ])
+      expect(normalizeForTokenizer(written)).toBe(meant);
+  });
+
+  test("keeps 嗚 in the words it belongs to", () => {
+    for (const text of ["嗚呼", "嗚咽", "君の嗚咽", "嗚呼嗚呼", "嗚、", "嗚ああ"])
+      expect(normalizeForTokenizer(text)).toBe(text);
+  });
+
+  test("goes to the romanizer too, answered under the line as written", async () => {
+    const asked: string[] = [];
+    const original = globalThis.fetch;
+    globalThis.fetch = (async (input: string) => {
+      asked.push(new URL(input).searchParams.get("q"));
+      return Response.json([[[null, null, null, "takanaru"]]]);
+    }) as unknown as typeof fetch;
+    try {
+      expect(await romanizeLines(["高嗚る"])).toEqual(new Map([["高嗚る", "takanaru"]]));
+    } finally {
+      globalThis.fetch = original;
+    }
+    expect(asked).toEqual(["高鳴る"]);
   });
 });
 
