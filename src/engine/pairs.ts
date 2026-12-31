@@ -59,13 +59,35 @@ export function runsFromPairs(fullText: string, pairs: ReadingPair[]): KanjiRun[
 }
 
 /**
+ * What remains of a reading once given ones cover the start or the end of its word and say the same
+ * there. Where they differ nothing remains: its reading says nothing about the other kanji.
+ */
+function remainder(run: KanjiRun, given: KanjiRun[]): KanjiRun[] {
+  let { start, end, reading } = run;
+  for (const g of given) {
+    if (g.start === start && g.end < end && reading.startsWith(g.reading)) {
+      start = g.end;
+      reading = reading.slice(g.reading.length);
+    }
+  }
+  for (const g of [...given].reverse()) {
+    if (g.end === end && g.start > start && reading.endsWith(g.reading)) {
+      end = g.start;
+      reading = reading.slice(0, -g.reading.length);
+    }
+  }
+  const covered = given.some((g) => start < g.end && end > g.start);
+  return reading && !covered ? [{ start, end, reading }] : [];
+}
+
+/**
  * A line's readings with the pairs laid over them. A kanji the pairs don't cover keeps the reading
  * it had, and the fixed corrections still have the last word.
  */
 export function withPairs(fullText: string, base: KanjiRun[], pairs: ReadingPair[]): KanjiRun[] {
   const given = runsFromPairs(fullText, pairs);
   if (given.length === 0) return base;
-  const kept = base.filter((run) => !given.some((g) => run.start < g.end && run.end > g.start));
+  const kept = base.flatMap((run) => remainder(run, given));
   return applyOverrides(
     fullText,
     [...given, ...kept].sort((a, b) => a.start - b.start)

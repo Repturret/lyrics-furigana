@@ -210,6 +210,17 @@ describe("rendering", () => {
 });
 
 describe("readings given as pairs", () => {
+  test("leaves the rest of a word its share when only part of it is given", () => {
+    const word = [{ start: 0, end: 2, reading: "たかな" }];
+    const given = (text: string, reading: string) =>
+      show("高嗚る", withPairs("高嗚る", word, [{ text, reading }]));
+
+    expect(given("高", "たか")).toEqual(["高:たか", "嗚:な"]);
+    expect(given("嗚", "な")).toEqual(["高:たか", "嗚:な"]);
+    // Read differently, the word's own reading says nothing about the rest.
+    expect(given("高", "こう")).toEqual(["高:こう"]);
+  });
+
   test("splits a pair that has kana inside it over its kanji", () => {
     const text = "私が私を追い抜き去っていく絵";
     const runs = runsFromPairs(text, [
