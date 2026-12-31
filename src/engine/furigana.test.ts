@@ -255,6 +255,19 @@ describe("readings given as pairs", () => {
 });
 
 describe("the user's exceptions", () => {
+  test("for part of a word leave the rest its share", () => {
+    const text = "高嗚る";
+    const word = [{ start: 0, end: 2, reading: "たかな" }];
+    const song = { id: "s", title: "t" };
+    for (const entry of [
+      buildReadingEntry("", "高", "たか", song, spotOf(text, 0, 0)),
+      buildReadingEntry("高嗚", "高", "たか"),
+    ]) {
+      const runs = applyExceptions(text, word, withEntry(emptyStore(), entry), "s", 0);
+      expect(show(text, runs)).toEqual(["高:たか", "嗚:な"]);
+    }
+  });
+
   const store = (...entries: [string, string, string][]) =>
     entries.reduce(
       (acc, [context, target, reading]) => withEntry(acc, buildReadingEntry(context, target, reading)),

@@ -1,4 +1,5 @@
 import { isKanjiish } from "./kana.ts";
+import { remainder } from "./pairs.ts";
 import type { KanjiRun } from "./types.ts";
 
 /**
@@ -188,10 +189,10 @@ const replace = (
   start: number,
   end: number,
   reading: string
-): KanjiRun[] => [
-  ...runs.filter((run) => run.end <= start || run.start >= end),
-  { start, end, reading },
-];
+): KanjiRun[] => {
+  const given = { start, end, reading };
+  return [...runs.flatMap((run) => remainder(run, [given])), given];
+};
 
 function applyEntries(
   text: string,

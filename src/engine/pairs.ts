@@ -62,7 +62,7 @@ export function runsFromPairs(fullText: string, pairs: ReadingPair[]): KanjiRun[
  * What remains of a reading once given ones cover the start or the end of its word and say the same
  * there. Where they differ nothing remains: its reading says nothing about the other kanji.
  */
-function remainder(run: KanjiRun, given: KanjiRun[]): KanjiRun[] {
+export function remainder(run: KanjiRun, given: KanjiRun[]): KanjiRun[] {
   let { start, end, reading } = run;
   for (const g of given) {
     if (g.start === start && g.end < end && reading.startsWith(g.reading)) {
