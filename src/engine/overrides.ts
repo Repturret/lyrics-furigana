@@ -8,7 +8,7 @@ import type { KanjiRun } from "./types.ts";
 // `reading` is placed over match[kanjiStart..kanjiEnd].
 type ReadingOverride = readonly [string, number, number, string];
 
-const READING_OVERRIDES: ReadonlyArray<ReadingOverride> = [
+export const READING_OVERRIDES: ReadonlyArray<ReadingOverride> = [
   ["一昨日", 0, 3, "おととい"],
   ["一昨年", 0, 3, "おととし"],
   ["嗚呼", 0, 2, "ああ"],
@@ -21,7 +21,7 @@ const READING_OVERRIDES: ReadonlyArray<ReadingOverride> = [
   ["その先", 2, 3, "さき"],
   ["この先", 2, 3, "さき"],
   ["あの先", 2, 3, "さき"],
-  ["先程", 0, 1, "さき"],
+  ["先程", 0, 2, "さきほど"],
   ["先ほど", 0, 1, "さき"],
   ["糸解", 0, 1, "いと"],
   ["糸解", 1, 2, "ほど"],
@@ -51,8 +51,8 @@ const READING_OVERRIDES: ReadonlyArray<ReadingOverride> = [
   ["側へ", 0, 1, "そば"],
   ["側にい", 0, 1, "そば"],
   // Compounds both passes read with the wrong on/kun mix.
-  ["高鳴", 0, 1, "たか"],
-  ["二重星", 2, 3, "せい"],
+  ["高鳴", 0, 2, "たかな"],
+  ["二重星", 0, 3, "にじゅうせい"],
   ["魁星", 0, 2, "かいせい"],
   ["如何しよう", 0, 2, "どう"], // どうしようもない
   ["踠", 0, 1, "もが"], // rare kanji Google leaves as pinyin

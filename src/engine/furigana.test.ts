@@ -10,7 +10,8 @@ import {
   withEntry,
 } from "./exceptions.ts";
 import { mergeRuns } from "./merge.ts";
-import { applyOverrides } from "./overrides.ts";
+import { isKanjiish } from "./kana.ts";
+import { applyOverrides, READING_OVERRIDES } from "./overrides.ts";
 import { runsFromPairs, withPairs } from "./pairs.ts";
 import { lineReadings, normalizeForTokenizer } from "./readings.ts";
 import { romanizeLines, splitRomanized } from "./romaji.ts";
@@ -36,6 +37,24 @@ describe("fixed corrections", () => {
     expect(read("その間に")).toEqual(["間:あいだ"]);
     expect(read("僕等 一心に")).toEqual(["僕等:ぼくら"]);
     expect(read("I feel 上々")).toEqual(["上々:じょうじょう"]);
+  });
+
+  test("reads the whole of a word it corrects", () => {
+    expect(read("高鳴る")).toEqual(["高鳴:たかな"]);
+    expect(read("先程")).toEqual(["先程:さきほど"]);
+  });
+
+  // A rule replaces the reading of the word it falls in, so a kanji it passes over is left bare.
+  test("never reads only some of the kanji standing together", () => {
+    const partial = READING_OVERRIDES.filter(([match]) =>
+      [...match].some((char, at) => {
+        const covered = (i: number) =>
+          READING_OVERRIDES.some(([other, from, to]) => other === match && i >= from && i < to);
+        const beside = (i: number) => i >= 0 && isKanjiish(match[i] ?? "") && covered(i);
+        return isKanjiish(char) && !covered(at) && (beside(at - 1) || beside(at + 1));
+      })
+    );
+    expect(partial.map(([match]) => match)).toEqual([]);
   });
 
   test("leaves a kanji inside a longer word alone", () => {
